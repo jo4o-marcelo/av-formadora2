@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar><ion-title>Buscar Endereço (CEP)</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">CEP</ion-label>
+    <ion-input [(ngModel)]="cep" maxlength="9" placeholder="00000-000"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="buscar()" [disabled]="loading">Buscar</ion-button>
+
+  <ion-spinner *ngIf="loading"></ion-spinner>
+
+  <ion-text color="danger" *ngIf="error">
+    <p>{{ error }}</p>
+  </ion-text>
+
+  <ion-card *ngIf="resultado">
+    <ion-card-header>
+      <ion-card-title>{{ resultado.logradouro || '—' }}</ion-card-title>
+      <ion-card-subtitle>{{ resultado.bairro }} — {{ resultado.localidade }}/{{ resultado.uf }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      CEP: {{ resultado.cep }} <br/>
+      Complemento: {{ resultado.complemento || '—' }}
+    </ion-card-content>
+  </ion-card>
+</ion-content>
